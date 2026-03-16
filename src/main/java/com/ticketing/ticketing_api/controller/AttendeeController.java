@@ -1,15 +1,26 @@
 package com.ticketing.ticketing_api.controller;
 
+import com.ticketing.ticketing_api.model.Attendee;
+import com.ticketing.ticketing_api.model.Venue;
+import com.ticketing.ticketing_api.service.AttendeeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/attendees")
 public class AttendeeController {
 
+    @Autowired
+    private AttendeeService attendeeService;
+
     // POST /api/attendees
     // Register a new attendee Email must be unique
     @PostMapping
-    public int createAttendee() { return 0; }
+    public ResponseEntity<Attendee> createAttendee(@RequestBody Attendee attendee) {
+        Attendee newAttendee = attendeeService.createAttendee(attendee);
+        return ResponseEntity.status(201).body(newAttendee);
+    }
 
     // GET api/attendees/{id}/bookings
     //Get all bookings for an attendee Include event title in response
