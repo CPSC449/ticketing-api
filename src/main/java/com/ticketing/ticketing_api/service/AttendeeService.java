@@ -19,7 +19,7 @@ public class AttendeeService {
 
         if (attendeeRepository.existsByEmail(attendee.getEmail())) {
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
+                    HttpStatus.BAD_REQUEST,
                     "Email already exists"
             );
         } else {
