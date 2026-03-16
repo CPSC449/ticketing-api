@@ -1,0 +1,30 @@
+package com.ticketing.ticketing_api.service;
+
+import com.ticketing.ticketing_api.model.Attendee;
+import com.ticketing.ticketing_api.repository.AttendeeRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class AttendeeService {
+    @Autowired
+    private AttendeeRepository attendeeRepository;
+
+    // Create attendee
+    @Transactional
+    public Attendee createAttendee(Attendee attendee) {
+
+        if (attendeeRepository.existsByEmail(attendee.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Email already exists"
+            );
+        } else {
+            return attendeeRepository.save(attendee);
+        }
+    }
+
+}
