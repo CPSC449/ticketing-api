@@ -1,4 +1,9 @@
 package com.ticketing.ticketing_api.repository;
 
-public interface EventRepository {
+import com.ticketing.ticketing_api.model.Event;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface EventRepository extends JpaRepository<Event, Long> {
 }

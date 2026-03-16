@@ -1,15 +1,29 @@
 package com.ticketing.ticketing_api.controller;
 
+import com.ticketing.ticketing_api.model.Event;
+import com.ticketing.ticketing_api.service.EventService;
+import com.ticketing.ticketing_api.service.OrganizerService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/events")
 public class EventController {
 
+    @Autowired
+    private EventService eventService;
+
     //POST /api/events
     // Create a new event Validate organizer + venue exist
     @PostMapping
-    public int createEvent() { return 0; }
+    public ResponseEntity<Event> createEvent(
+            @RequestBody Event event,
+            @RequestParam Long organizerId,
+            @RequestParam Long venueId) {
+        Event newEvent = eventService.createEvent(event, organizerId, venueId);
+        return ResponseEntity.status(201).body(newEvent);
+    }
 
     //GET /api/events
     // List all upcoming events Filter by status = UPCOMING
