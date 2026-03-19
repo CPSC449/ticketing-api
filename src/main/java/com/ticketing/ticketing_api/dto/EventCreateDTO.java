@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 public class EventCreateDTO {
@@ -17,4 +18,6 @@ public class EventCreateDTO {
 
     private Long organizerId;
     private Long venueId;
+
+    private List<TicketTypeDTO> ticketTypes;
 }
