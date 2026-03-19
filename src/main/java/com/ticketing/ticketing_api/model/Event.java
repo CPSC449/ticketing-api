@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -37,7 +38,7 @@ public class Event {
     private Venue venue;
 
     @OneToMany(mappedBy = "event")
-    private List<TicketType> ticketTypes;
+    private List<TicketType> ticketTypes = new ArrayList<>();;
 
 
 }
