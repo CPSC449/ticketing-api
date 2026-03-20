@@ -1,9 +1,7 @@
 package com.ticketing.ticketing_api.dto;
 
 import com.ticketing.ticketing_api.model.EventStatus;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.List;
