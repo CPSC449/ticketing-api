@@ -25,5 +25,8 @@ public class BookingController {
     // PUT api/bookings/{id}/cancel
     // Cancel a booking Restore ticket inventory
     @PutMapping("/{id}/cancel")
-    public int cancelBooking(@PathVariable Long id) { return 0; }
+    public ResponseEntity<BookingResponseDTO> cancelBooking(@PathVariable Long id) {
+        BookingResponseDTO updatedBooking = bookingService.cancelTicket(id);
+        return ResponseEntity.status(200).body(updatedBooking);
+    }
 }

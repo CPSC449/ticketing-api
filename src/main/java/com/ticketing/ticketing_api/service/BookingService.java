@@ -9,6 +9,7 @@ import com.ticketing.ticketing_api.model.TicketType;
 import com.ticketing.ticketing_api.repository.AttendeeRepository;
 import com.ticketing.ticketing_api.repository.BookingRepository;
 import com.ticketing.ticketing_api.repository.TicketTypeRepository;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -71,15 +72,43 @@ public class BookingService {
         Booking booking = new Booking();
         booking.setAttendee(attendee);
         booking.setTicketType(ticketType);
-        booking.setPaymentStatus(PaymentStatus.CONFIRMED);
+        booking.setPaymentStatus(PaymentStatus.PENDING);
         booking.setBookingReference("TEMP");
         booking = bookingRepository.save(booking);
 
         int year = LocalDateTime.now().getYear();
         String reference = String.format("TKT-%d-%05d", year, booking.getBookingId());
         booking.setBookingReference(reference);
-        booking = bookingRepository.save(booking);
+        booking.setPaymentStatus(PaymentStatus.CONFIRMED);
 
+        return getBookingResponseDTO(booking);
+    }
+
+    @Transactional
+    public BookingResponseDTO cancelTicket(Long bookingId) {
+
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Ticket type not found"
+                    )
+                );
+
+        if (booking.getPaymentStatus() != PaymentStatus.CONFIRMED) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Only confirmed bookings can be cancelled"
+            );
+        }
+
+        booking.setPaymentStatus(PaymentStatus.CANCELLED);
+        booking = bookingRepository.save(booking);
+        booking.getTicketType().setQuantityAvailable(booking.getTicketType().getQuantityAvailable() + 1);
+
+        return getBookingResponseDTO(booking);
+    }
+
+    private static @NonNull BookingResponseDTO getBookingResponseDTO(Booking booking) {
         BookingResponseDTO bookingResponseDTO = new BookingResponseDTO();
 
         bookingResponseDTO.setReference(booking.getBookingReference());
@@ -89,9 +118,7 @@ public class BookingService {
         bookingResponseDTO.setEventTitle(booking.getTicketType().getEvent().getTitle());
         bookingResponseDTO.setTicketType(booking.getTicketType().getName());
         bookingResponseDTO.setPrice(booking.getTicketType().getPrice());
-
         return bookingResponseDTO;
     }
-
 
 }
