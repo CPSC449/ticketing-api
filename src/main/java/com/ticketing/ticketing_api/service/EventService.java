@@ -3,8 +3,10 @@ package com.ticketing.ticketing_api.service;
 
 import com.ticketing.ticketing_api.dto.EventCreateDTO;
 import com.ticketing.ticketing_api.dto.EventResponseDTO;
+import com.ticketing.ticketing_api.dto.RevenueDTO;
 import com.ticketing.ticketing_api.dto.TicketTypeDTO;
 import com.ticketing.ticketing_api.model.*;
+import com.ticketing.ticketing_api.repository.BookingRepository;
 import com.ticketing.ticketing_api.repository.EventRepository;
 import com.ticketing.ticketing_api.repository.OrganizerRepository;
 import com.ticketing.ticketing_api.repository.VenueRepository;
@@ -14,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -27,6 +30,9 @@ public class EventService {
 
     @Autowired
     private VenueRepository venueRepo;
+
+    @Autowired
+    private BookingRepository bookingRepo;
 
     // Create an event
     @Transactional
@@ -111,5 +117,18 @@ public class EventService {
                 ticketDTOs
         );
     }
+
+    public RevenueDTO getRevenue(Long eventId) {
+        Event event = eventRepo.findById(eventId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found: " + eventId));
+
+        BigDecimal totalRevenue = bookingRepo.getTotalRevenueByEventId(eventId);
+
+        return new RevenueDTO(
+                event.getTitle(),
+                totalRevenue
+        );
+    }
+
 
 }

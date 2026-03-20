@@ -2,6 +2,7 @@ package com.ticketing.ticketing_api.controller;
 
 import com.ticketing.ticketing_api.dto.EventCreateDTO;
 import com.ticketing.ticketing_api.dto.EventResponseDTO;
+import com.ticketing.ticketing_api.dto.RevenueDTO;
 import com.ticketing.ticketing_api.model.Event;
 import com.ticketing.ticketing_api.service.EventService;
 import com.ticketing.ticketing_api.service.OrganizerService;
@@ -10,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -48,7 +50,11 @@ public class EventController {
     // GET api/events/{id}/revenue
     //Get total revenue for an event Custom @Query required
     @GetMapping("/{id}/revenue")
-    public int getRevenue(@PathVariable Long id) { return 0; }
+    public ResponseEntity<RevenueDTO> getRevenue(@PathVariable Long id) {
+        RevenueDTO response = eventService.getRevenue(id);
+
+        return ResponseEntity.ok(response);
+    }
 
 
 }
