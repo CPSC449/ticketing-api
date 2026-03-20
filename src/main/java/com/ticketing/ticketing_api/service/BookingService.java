@@ -72,6 +72,7 @@ public class BookingService {
         booking.setAttendee(attendee);
         booking.setTicketType(ticketType);
         booking.setPaymentStatus(PaymentStatus.CONFIRMED);
+        booking.setBookingReference("TEMP");
         booking = bookingRepository.save(booking);
 
         int year = LocalDateTime.now().getYear();
