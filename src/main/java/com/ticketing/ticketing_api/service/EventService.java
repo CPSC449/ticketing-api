@@ -4,10 +4,7 @@ package com.ticketing.ticketing_api.service;
 import com.ticketing.ticketing_api.dto.EventCreateDTO;
 import com.ticketing.ticketing_api.dto.EventResponseDTO;
 import com.ticketing.ticketing_api.dto.TicketTypeDTO;
-import com.ticketing.ticketing_api.model.Event;
-import com.ticketing.ticketing_api.model.EventStatus;
-import com.ticketing.ticketing_api.model.Organizer;
-import com.ticketing.ticketing_api.model.Venue;
+import com.ticketing.ticketing_api.model.*;
 import com.ticketing.ticketing_api.repository.EventRepository;
 import com.ticketing.ticketing_api.repository.OrganizerRepository;
 import com.ticketing.ticketing_api.repository.VenueRepository;
@@ -36,25 +33,45 @@ public class EventService {
     public EventResponseDTO createEvent(EventCreateDTO dto) {
 
         Organizer organizer = organizerRepo.findById(dto.getOrganizerId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Organizer not found: " + dto.getOrganizerId()));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Organizer not found: " + dto.getOrganizerId()));
 
         Venue venue = venueRepo.findById(dto.getVenueId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Venue not found: " + dto.getVenueId()));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Venue not found: " + dto.getVenueId()));
+
+        if (dto.getTicketTypes() == null || dto.getTicketTypes().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Event must have at least one ticket type");
+        }
 
         Event event = new Event();
         event.setTitle(dto.getTitle());
         event.setDescription(dto.getDescription());
         event.setEventDate(dto.getEventDate());
         event.setStatus(dto.getStatus());
-
         event.setOrganizer(organizer);
         event.setVenue(venue);
 
-        Event savedEvent = eventRepo.save(event);
+        List<TicketType> ticketTypes = dto.getTicketTypes()
+                .stream()
+                .map(ticketDTO -> {
+                    TicketType ticket = new TicketType();
+                    ticket.setName(ticketDTO.getName());
+                    ticket.setPrice(ticketDTO.getPrice());
+                    ticket.setQuantityAvailable(ticketDTO.getQuantityAvailable());
 
-        return convertToDTO(savedEvent);
+                    ticket.setEvent(event);
+
+                    return ticket;
+                })
+                .toList();
+
+        event.setTicketTypes(ticketTypes);
+
+        Event newEvent = eventRepo.save(event);
+
+        return convertToDTO(newEvent);
     }
-
     public List<EventResponseDTO> getUpcomingEvents() {
 
         List<Event> events = eventRepo.findByStatus(EventStatus.UPCOMING);
