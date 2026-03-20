@@ -219,7 +219,7 @@ All endpoints were tested using **Postman**.
 
 ## Demo Video
 
-Unlisted YouTube link: *(Add your link here)*
+Unlisted YouTube link: *(link)*
 
 ---
 
