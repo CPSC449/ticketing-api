@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.controller;
 
+import com.ticketing.ticketing_api.dto.AttendeeResponseDTO;
 import com.ticketing.ticketing_api.model.Attendee;
 import com.ticketing.ticketing_api.model.Venue;
 import com.ticketing.ticketing_api.service.AttendeeService;
@@ -17,8 +18,8 @@ public class AttendeeController {
     // POST /api/attendees
     // Register a new attendee Email must be unique
     @PostMapping
-    public ResponseEntity<Attendee> createAttendee(@RequestBody Attendee attendee) {
-        Attendee newAttendee = attendeeService.createAttendee(attendee);
+    public ResponseEntity<AttendeeResponseDTO> createAttendee(@RequestBody Attendee attendee) {
+        AttendeeResponseDTO newAttendee = attendeeService.createAttendee(attendee);
         return ResponseEntity.status(201).body(newAttendee);
     }
 

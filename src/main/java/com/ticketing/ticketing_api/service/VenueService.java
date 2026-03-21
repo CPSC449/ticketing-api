@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.service;
 
+import com.ticketing.ticketing_api.dto.VenueResponseDTO;
 import com.ticketing.ticketing_api.model.Venue;
 import com.ticketing.ticketing_api.repository.VenueRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +15,15 @@ public class VenueService {
 
     // Create Venue
     @Transactional
-    public Venue createVenue(Venue venue) {
-        return venueRepo.save(venue);
+    public VenueResponseDTO createVenue(Venue venue) {
+
+        venueRepo.save(venue);
+        return new VenueResponseDTO(
+                venue.getVenueId(),
+                venue.getName(),
+                venue.getAddress(),
+                venue.getCity(),
+                venue.getTotalCapacity()
+        );
     }
 }

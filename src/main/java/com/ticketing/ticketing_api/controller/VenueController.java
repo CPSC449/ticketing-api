@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.controller;
 
+import com.ticketing.ticketing_api.dto.VenueResponseDTO;
 import com.ticketing.ticketing_api.model.Venue;
 import com.ticketing.ticketing_api.service.VenueService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,8 +19,8 @@ public class VenueController {
     // POST /api/venues
     // Create a new venue Return 201 Created
     @PostMapping
-    public ResponseEntity<Venue> createVenue(@RequestBody Venue venue) {
-        Venue newVenue = venueService.createVenue(venue);
+    public ResponseEntity<VenueResponseDTO> createVenue(@RequestBody Venue venue) {
+        VenueResponseDTO newVenue = venueService.createVenue(venue);
         return ResponseEntity.status(201).body(newVenue);
 
     }
