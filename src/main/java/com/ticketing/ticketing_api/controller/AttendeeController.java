@@ -33,7 +33,7 @@ public class AttendeeController {
     //Get all bookings for an attendee Include event title in response
     @GetMapping("/{id}/bookings")
     public ResponseEntity<AttendeeBookingsDTO> getBookingsByAttendee(@PathVariable("id") Long attendeeId) {
-        AttendeeBookingsDTO attendeeBookingsDTO = bookingService.getConfirmedEventsForAttendee(attendeeId);
+        AttendeeBookingsDTO attendeeBookingsDTO = bookingService.getEventsByAttendee(attendeeId);
         return ResponseEntity.status(200).body(attendeeBookingsDTO);
     }
 }
