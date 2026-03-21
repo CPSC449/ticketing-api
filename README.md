@@ -198,21 +198,35 @@ All endpoints were tested using **Postman**.
 
 **Add screenshots here:**
 
+* Create Organizer
+  ![](src/main/resources/static/createOrganizer.png)
+
+* Create Venue
+  ![](src/main/resources/static/createVenue.png)
+
 * Create Event
-  ![](src/main/resources/static/placeholder.png)
+  ![](src/main/resources/static/createEvent.png)
 
+* Get Upcoming Events
+  ![](src/main/resources/static/getUpcomingEvents.png)
 
-* Get Events
-  ![](src/main/resources/static/placeholder.png)
+* Get Event By Id
+  ![](src/main/resources/static/getEventById.png)
+
+* Register Attendee
+  ![](src/main/resources/static/registerAttendee.png)
 
 * Book Ticket
-  ![](src/main/resources/static/placeholder.png)
+  ![](src/main/resources/static/createBooking.png)
 
 * Cancel Booking
-  ![](src/main/resources/static/placeholder.png)
-* Revenue Endpoint
-  ![](src/main/resources/static/placeholder.png)
+  ![](src/main/resources/static/cancelBooking.png)
 
+* Revenue Endpoint
+  ![](src/main/resources/static/getRevenueById.png)
+
+* Get Booking By Attendee
+  ![](src/main/resources/static/getBookingsByAttendee.png)
 
 
 ---
