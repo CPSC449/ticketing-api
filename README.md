@@ -233,7 +233,7 @@ All endpoints were tested using **Postman**.
 
 ## Demo Video
 
-Unlisted YouTube link: *(link)*
+Unlisted YouTube link: *(https://youtu.be/X8Azb07XeM4)*
 
 ---
 

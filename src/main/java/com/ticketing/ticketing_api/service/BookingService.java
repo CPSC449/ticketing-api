@@ -124,7 +124,7 @@ public class BookingService {
         return bookingResponseDTO;
     }
 
-    public AttendeeBookingsDTO getConfirmedEventsForAttendee(Long attendeeId) {
+    public AttendeeBookingsDTO getEventsByAttendee(Long attendeeId) {
 
         List<Booking> bookings = bookingRepository.findByAttendee_AttendeeId(attendeeId);
         
