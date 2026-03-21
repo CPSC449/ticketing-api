@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.service;
 
+import com.ticketing.ticketing_api.dto.AttendeeBookingsDTO;
 import com.ticketing.ticketing_api.dto.BookingRequestDTO;
 import com.ticketing.ticketing_api.dto.BookingResponseDTO;
 import com.ticketing.ticketing_api.model.Attendee;
@@ -17,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class BookingService {
@@ -119,6 +122,31 @@ public class BookingService {
         bookingResponseDTO.setTicketType(booking.getTicketType().getName());
         bookingResponseDTO.setPrice(booking.getTicketType().getPrice());
         return bookingResponseDTO;
+    }
+
+    public AttendeeBookingsDTO getConfirmedEventsForAttendee(Long attendeeId) {
+
+        List<Booking> bookings = bookingRepository.findByAttendee_AttendeeId(attendeeId);
+        
+        List<BookingResponseDTO> bookingDTOs = bookings.stream()
+                .map(b -> {
+                    BookingResponseDTO dto = new BookingResponseDTO();
+                    dto.setReference(b.getBookingReference());
+                    dto.setBookingDate(b.getBookingDate());
+                    dto.setPaymentStatus(b.getPaymentStatus());
+                    dto.setAttendeeName(b.getAttendee().getName());
+                    dto.setEventTitle(b.getTicketType().getEvent().getTitle());
+                    dto.setTicketType(b.getTicketType().getName());
+                    dto.setPrice(b.getTicketType().getPrice());
+                    return dto;
+                })
+                .collect(Collectors.toList());
+
+        // Wrap in AttendeeBookingsDTO
+        AttendeeBookingsDTO attendeeBookingsDTO = new AttendeeBookingsDTO();
+        attendeeBookingsDTO.setBookings(bookingDTOs);
+
+        return attendeeBookingsDTO;
     }
 
 }
