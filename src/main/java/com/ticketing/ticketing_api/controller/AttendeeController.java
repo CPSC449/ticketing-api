@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.controller;
 
+import com.ticketing.ticketing_api.dto.AttendeeBookingsDTO;
 import com.ticketing.ticketing_api.dto.AttendeeResponseDTO;
 
 import com.ticketing.ticketing_api.model.Attendee;
