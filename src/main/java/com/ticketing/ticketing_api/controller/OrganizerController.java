@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.controller;
 
+import com.ticketing.ticketing_api.dto.OrganizerResponseDTO;
 import com.ticketing.ticketing_api.model.Organizer;
 import com.ticketing.ticketing_api.service.OrganizerService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,8 +19,8 @@ public class OrganizerController {
 
     // POST /api/organizers Create a new organizer Return 201 Created
     @PostMapping
-    public ResponseEntity<Organizer> createOrganizer(@RequestBody Organizer organizer) {
-        Organizer newOrganizer = organizerService.createOrganizer(organizer);
+    public ResponseEntity<OrganizerResponseDTO> createOrganizer(@RequestBody Organizer organizer) {
+        OrganizerResponseDTO newOrganizer = organizerService.createOrganizer(organizer);
         return ResponseEntity.status(201).body(newOrganizer);
 
     }

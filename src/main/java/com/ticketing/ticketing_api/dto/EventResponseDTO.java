@@ -11,7 +11,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class EventResponseDTO {
-
     private Long eventId;
     private String title;
     private String description;

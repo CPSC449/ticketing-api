@@ -1,5 +1,6 @@
 package com.ticketing.ticketing_api.service;
 
+import com.ticketing.ticketing_api.dto.AttendeeResponseDTO;
 import com.ticketing.ticketing_api.model.Attendee;
 import com.ticketing.ticketing_api.model.PaymentStatus;
 import com.ticketing.ticketing_api.repository.AttendeeRepository;
@@ -19,7 +20,7 @@ public class AttendeeService {
 
     // Create attendee
     @Transactional
-    public Attendee createAttendee(Attendee attendee) {
+    public AttendeeResponseDTO createAttendee(Attendee attendee) {
 
         if (attendeeRepository.existsByEmail(attendee.getEmail())) {
             throw new ResponseStatusException(
@@ -27,7 +28,12 @@ public class AttendeeService {
                     "Email already exists"
             );
         } else {
-            return attendeeRepository.save(attendee);
+            attendeeRepository.save(attendee);
+            return new AttendeeResponseDTO(
+                    attendee.getAttendeeId(),
+                    attendee.getName(),
+                    attendee.getEmail()
+            );
         }
     }
 
